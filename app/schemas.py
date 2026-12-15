@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class UserIn(BaseModel):
     name: str = Field(min_length=1, max_length=50)
     password: str = Field(min_length=8, max_length=128)
+    display_name: str | None = None
 
 
 class UserOut(BaseModel):
@@ -11,6 +12,7 @@ class UserOut(BaseModel):
 
     id: int
     name: str
+    display_name: str
 
 
 class LotIn(BaseModel):

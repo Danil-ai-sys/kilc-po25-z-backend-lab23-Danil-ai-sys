@@ -15,7 +15,11 @@ router = APIRouter(tags=["users"])
 
 @router.post("/users", status_code=201, response_model=UserOut)
 def register(body: UserIn, db: Session = Depends(get_db)):
-    user = User(name=body.name, password_hash=hash_password(body.password))
+    user = User(
+        name=body.name,
+        password_hash=hash_password(body.password),
+        display_name=body.display_name or body.name,
+    )
     db.add(user)
     db.commit()
     db.refresh(user)
